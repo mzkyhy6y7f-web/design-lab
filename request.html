@@ -533,6 +533,10 @@
     .back-link:hover { color: var(--pink-dark); }
     .request-intro { margin-bottom: 28px; }
     .request-intro p { font-weight:700; }
+    .google-form-card { background:#fff; border:3px solid var(--ink); border-radius:28px; box-shadow:8px 8px 0 var(--blue); padding:12px; overflow:hidden; }
+    .google-form { display:block; width:100%; height:2050px; border:0; border-radius:18px; background:#fff; }
+    .form-fallback { margin:12px 8px 4px; font-weight:700; text-align:center; }
+    @media (max-width:640px) { .google-form { height:2250px; } .google-form-card { padding:6px; border-radius:22px; box-shadow:5px 5px 0 var(--blue); } }
   </style>
 </head>
 <body>
@@ -553,111 +557,15 @@
       <div class="price"><small>税込</small> <strong>3,000円</strong></div>
       <p>バナーも小さなウェブページも、おひとつ3,000円。<br>1案・修正なしのおまかせデザインです。</p>
     </div>
-
-
-          <form class="request-form" id="request-form">
-            <h3>デザイン依頼フォーム</h3>
-            <p class="form-note">作りたいものを教えてください。ぼくたちが、かわいく整えます♡</p>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="customer-name">お名前<span class="required">必須</span></label>
-                <input id="customer-name" name="customer-name" type="text" autocomplete="name" required>
-              </div>
-
-              <div class="field">
-                <label for="customer-email">メールアドレス<span class="required">必須</span></label>
-                <input id="customer-email" name="customer-email" type="email" autocomplete="email" required>
-              </div>
-
-              <fieldset class="field full">
-                <legend>作りたいもの<span class="required">必須</span></legend>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="request-type" value="バナー" required>バナー</label>
-                  <label class="choice"><input type="radio" name="request-type" value="小さなウェブページ">小さなウェブページ</label>
-                </div>
-              </fieldset>
-
-              <div class="field full">
-                <label for="request-detail">どんなものを作りたいですか？<span class="required">必須</span></label>
-                <textarea id="request-detail" name="request-detail" placeholder="例：カフェの新メニューを紹介するバナー。明るくて、写真が目立つ感じでお願いします。" required></textarea>
-              </div>
-
-              <div class="field full">
-                <label for="request-text">入れたい文字</label>
-                <textarea id="request-text" name="request-text" placeholder="お店の名前、キャッチコピー、日時など"></textarea>
-              </div>
-
-              <div class="field">
-                <label for="request-color">好きな色・雰囲気</label>
-                <input id="request-color" name="request-color" type="text" placeholder="例：ピンク、水色、シンプルでかわいい">
-              </div>
-
-              <div class="field">
-                <label for="request-deadline">希望納期</label>
-                <input id="request-deadline" name="request-deadline" type="date">
-              </div>
-
-              <div class="field full">
-                <label for="request-reference">参考にしたいページや画像のURL</label>
-                <input id="request-reference" name="request-reference" type="url" placeholder="https://">
-              </div>
-            </div>
-
-            <label class="agreement">
-              <input id="request-agreement" type="checkbox" required>
-              <span>税込3,000円・1案・修正なしのおまかせデザインであることを確認しました。</span>
-            </label>
-
-            <div class="form-actions">
-              <button class="button" type="submit">依頼内容を確認する</button>
-            </div>
-
-            <div class="form-result" id="form-result" hidden>
-              <h4>依頼内容の確認</h4>
-              <pre id="form-summary"></pre>
-              <div class="form-actions">
-                <button class="button" id="copy-request" type="button">内容をコピーする</button>
-              </div>
-              <p class="form-note">※現在は試作のため、送信先にはまだつながっていません。</p>
-            </div>
-          </form>
+    <div class="google-form-card">
+      <iframe class="google-form" src="https://docs.google.com/forms/d/e/1FAIpQLSdJoxjB7aFWkx5xRR59jiTpG7aPgBJGmIIMTs9BB1ZF6Ij84A/viewform?embedded=true" title="デザイン依頼フォーム" loading="lazy">読み込んでいます…</iframe>
+      <p class="form-fallback">フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSdJoxjB7aFWkx5xRR59jiTpG7aPgBJGmIIMTs9BB1ZF6Ij84A/viewform" target="_blank" rel="noopener">こちらから開いてください</a>。</p>
+    </div>
 
   </main>
   <footer>
     <a class="logo" href="index.html">design lab!</a>
     <small>© 2026 DESIGN LAB.</small>
   </footer>
-  <script>
-    const requestForm = document.getElementById("request-form");
-    const formResult = document.getElementById("form-result");
-    const formSummary = document.getElementById("form-summary");
-    requestForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(requestForm);
-      const lines = [
-        `お名前：${data.get("customer-name")}`,
-        `メールアドレス：${data.get("customer-email")}`,
-        `作りたいもの：${data.get("request-type")}`,
-        `依頼内容：${data.get("request-detail")}`,
-        `入れたい文字：${data.get("request-text") || "指定なし"}`,
-        `好きな色・雰囲気：${data.get("request-color") || "おまかせ"}`,
-        `希望納期：${data.get("request-deadline") || "指定なし"}`,
-        `参考URL：${data.get("request-reference") || "なし"}`,
-        "料金：税込3,000円・1案・修正なし"
-      ];
-      formSummary.textContent = lines.join("\n");
-      formResult.hidden = false;
-      formResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-    document.getElementById("copy-request").addEventListener("click", async (event) => {
-      try {
-        await navigator.clipboard.writeText(formSummary.textContent);
-        event.currentTarget.textContent = "コピーしました♡";
-      } catch {
-        event.currentTarget.textContent = "コピーできませんでした";
-      }
-    });
-  </script>
 </body>
 </html>
