@@ -10,8 +10,7 @@
 
 body {
   margin: 0;
-  font-family: "Hiragino Maru Gothic ProN",
-  "Rounded Mplus 1c", sans-serif;
+  font-family: "Hiragino Maru Gothic ProN", sans-serif;
   background: #fff9fc;
   color: #aa4978;
 }
@@ -63,21 +62,21 @@ h1 {
 }
 
 .blue {
-  width: 120px;
-  height: 120px;
+  width: 33%;
+  aspect-ratio: 1;
   top: 72px;
   left: 8%;
-  border-radius: 32px;
+  border-radius: 28px;
   transform: rotate(-18deg);
   background: linear-gradient(
     140deg,#e7faff,#9eddf6,#65afd8);
-  box-shadow: 0 13px 0 #65afd8,
-  0 22px 24px #a6c4dc80;
+  box-shadow: 0 10px 0 #65afd8,
+  0 20px 24px #a6c4dc80;
 }
 
 .yellow {
-  width: 110px;
-  height: 110px;
+  width: 31%;
+  aspect-ratio: 1;
   border-radius: 50%;
   top: 82px;
   right: 8%;
@@ -87,21 +86,40 @@ h1 {
 }
 
 .heart {
-  top: 18px;
+  top: 70px;
   left: 50%;
-  transform: translateX(-50%);
-  font-size: 180px;
-  line-height: 1;
+  width: clamp(78px, 28vw, 105px);
+  aspect-ratio: 1;
   color: #f58ab8;
-  text-shadow:
-    0 -3px 2px #ffe5f2,
-    0 7px 0 #d94b91,
-    0 14px 20px #dd7eaa90;
+  background: currentColor;
+  border-radius: 0 0 0 10px;
+  transform: translateX(-50%) rotate(-45deg);
+  filter: drop-shadow(0 8px 5px #bd689b55);
   transition: color .3s, transform .3s;
 }
 
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.heart::before {
+  top: -50%;
+  left: 0;
+}
+
+.heart::after {
+  top: 0;
+  left: 50%;
+}
+
 .heart:hover {
-  transform: translateX(-50%) scale(1.1);
+  transform: translateX(-50%) rotate(-45deg) scale(1.08);
 }
 
 button {
@@ -141,7 +159,7 @@ footer {
   <div class="toys">
     <div class="toy blue"></div>
     <div class="toy yellow"></div>
-    <div class="toy heart" id="heart">♥</div>
+    <div class="toy heart" id="heart"></div>
   </div>
 
   <button onclick="changeColor()">
