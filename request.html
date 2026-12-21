@@ -557,15 +557,91 @@
       <div class="price"><small>税込</small> <strong>3,000円</strong></div>
       <p>バナーも小さなウェブページも、おひとつ3,000円。<br>1案・修正なしのおまかせデザインです。</p>
     </div>
-    <div class="google-form-card">
-      <iframe class="google-form" src="https://docs.google.com/forms/d/e/1FAIpQLSdJoxjB7aFWkx5xRR59jiTpG7aPgBJGmIIMTs9BB1ZF6Ij84A/viewform?embedded=true" title="デザイン依頼フォーム" loading="lazy">読み込んでいます…</iframe>
-      <p class="form-fallback">フォームが表示されない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSdJoxjB7aFWkx5xRR59jiTpG7aPgBJGmIIMTs9BB1ZF6Ij84A/viewform" target="_blank" rel="noopener">こちらから開いてください</a>。</p>
+    <form class="request-form" id="request-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdJoxjB7aFWkx5xRR59jiTpG7aPgBJGmIIMTs9BB1ZF6Ij84A/formResponse" method="POST" target="hidden_iframe">
+      <h3>依頼内容を教えてください ♡</h3>
+      <p class="form-note">入力内容は、design lab! の依頼受付フォームへ送信されます。</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">お名前<span class="required">必須</span></label>
+          <input id="name" name="entry.98259611" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス<span class="required">必須</span></label>
+          <input id="email" name="entry.2143584361" type="email" autocomplete="email" placeholder="ご連絡先のメールアドレス" required>
+        </div>
+        <fieldset class="field full">
+          <legend>作りたいもの<span class="required">必須</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="entry.1599991466" value="バナー" required>バナー</label>
+            <label class="choice"><input type="radio" name="entry.1599991466" value="小さなウェブページ">小さなウェブページ</label>
+          </div>
+        </fieldset>
+        <div class="field full">
+          <label for="request-detail">依頼内容<span class="required">必須</span></label>
+          <textarea id="request-detail" name="entry.1745684892" placeholder="何を作りたいか、どんな用途かを教えてください。" required></textarea>
+        </div>
+        <div class="field full">
+          <label for="text">入れたい文字</label>
+          <textarea id="text" name="entry.492185284" placeholder="タイトルやキャッチコピーなど"></textarea>
+        </div>
+        <div class="field">
+          <label for="color">好きな色・雰囲気</label>
+          <input id="color" name="entry.1894301089" type="text" placeholder="例：ピンクでかわいく">
+        </div>
+        <div class="field">
+          <label for="deadline">希望納期</label>
+          <input id="deadline" type="date">
+          <input type="hidden" name="entry.1856491212_year" id="deadline-year">
+          <input type="hidden" name="entry.1856491212_month" id="deadline-month">
+          <input type="hidden" name="entry.1856491212_day" id="deadline-day">
+        </div>
+        <div class="field full">
+          <label for="reference">参考URL</label>
+          <input id="reference" name="entry.2124496712" type="url" placeholder="https://">
+        </div>
+      </div>
+      <label class="agreement">
+        <input type="checkbox" name="entry.1254200324" value="税込3,000円・1案・修正なしに同意します" required>
+        <span>税込3,000円・1案・修正なしに同意します<span class="required">必須</span></span>
+      </label>
+      <div class="form-actions">
+        <button class="button" type="submit" id="submit-button">この内容で依頼する ♡</button>
+      </div>
+      <p class="form-fallback">うまく送信できない場合は、<a href="https://docs.google.com/forms/d/e/1FAIpQLSdJoxjB7aFWkx5xRR59jiTpG7aPgBJGmIIMTs9BB1ZF6Ij84A/viewform" target="_blank" rel="noopener">こちらのフォーム</a>からも依頼できます。</p>
+    </form>
+    <div class="form-result" id="form-result" hidden>
+      <h4>ありがとうございます ♡</h4>
+      <p>依頼を受け付けました。内容を確認して、メールでご連絡します。</p>
+      <p><a class="back-link" href="index.html">← トップページへ戻る</a></p>
     </div>
-
+    <iframe name="hidden_iframe" id="hidden_iframe" title="送信先" hidden></iframe>
   </main>
   <footer>
     <a class="logo" href="index.html">design lab!</a>
     <small>© 2026 DESIGN LAB.</small>
   </footer>
+  <script>
+    let submitted = false;
+    const form = document.getElementById("request-form");
+    form.addEventListener("submit", () => {
+      const deadline = document.getElementById("deadline").value;
+      if (deadline) {
+        const [year, month, day] = deadline.split("-");
+        document.getElementById("deadline-year").value = year;
+        document.getElementById("deadline-month").value = String(Number(month));
+        document.getElementById("deadline-day").value = String(Number(day));
+      }
+      submitted = true;
+      const button = document.getElementById("submit-button");
+      button.disabled = true;
+      button.textContent = "送信しています…";
+    });
+    document.getElementById("hidden_iframe").addEventListener("load", () => {
+      if (!submitted) return;
+      form.hidden = true;
+      document.getElementById("form-result").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
