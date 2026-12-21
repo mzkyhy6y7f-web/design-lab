@@ -1,1 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Lab!</title>
 
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Maru Gothic ProN",
+  "Rounded Mplus 1c", sans-serif;
+  background: #fff9fc;
+  color: #aa4978;
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  background: white;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: #e662a3;
+}
+
+.hero {
+  text-align: center;
+  padding: 48px 16px;
+  background:
+    radial-gradient(circle, #ffffff80 2px,
+    transparent 3px) 0 0 / 24px 24px,
+    linear-gradient(140deg,#fff0f7,#facbdf);
+  border-radius: 0 0 44px 44px;
+}
+
+h1 {
+  font-size: clamp(28px,7vw,52px);
+  font-weight: 900;
+  margin: 0;
+  color: #e662a3;
+  text-shadow:
+    3px 3px 0 white,
+    -3px -3px 0 white,
+    -3px 3px 0 white,
+    3px -3px 0 white;
+}
+
+.toys {
+  height: 235px;
+  max-width: 360px;
+  position: relative;
+  margin: 30px auto;
+}
+
+.toy {
+  position: absolute;
+}
+
+.blue {
+  width: 120px;
+  height: 120px;
+  top: 72px;
+  left: 8%;
+  border-radius: 32px;
+  transform: rotate(-18deg);
+  background: linear-gradient(
+    140deg,#e7faff,#9eddf6,#65afd8);
+  box-shadow: 0 13px 0 #65afd8,
+  0 22px 24px #a6c4dc80;
+}
+
+.yellow {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  top: 82px;
+  right: 8%;
+  background: radial-gradient(
+    circle at 30% 20%,#fffbdc,#f9d77a,#dfac40);
+  box-shadow: 0 15px 25px #be9d6540;
+}
+
+.heart {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 180px;
+  line-height: 1;
+  color: #f58ab8;
+  text-shadow:
+    0 -3px 2px #ffe5f2,
+    0 7px 0 #d94b91,
+    0 14px 20px #dd7eaa90;
+  transition: color .3s, transform .3s;
+}
+
+.heart:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+button {
+  border: 3px solid white;
+  background: #e662a3;
+  color: white;
+  padding: 16px 38px;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 5px 0 #c54986;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+footer {
+  padding: 28px;
+  font-size: 12px;
+  color: #b58a9f;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">design lab!</div>
+</header>
+
+<main class="hero">
+  <h1>かわいいを、<br>つくろう！</h1>
+
+  <div class="toys">
+    <div class="toy blue"></div>
+    <div class="toy yellow"></div>
+    <div class="toy heart" id="heart">♥</div>
+  </div>
+
+  <button onclick="changeColor()">
+    ♡ 色をかえてみよう！
+  </button>
+</main>
+
+<footer>© 2026 DESIGN LAB.</footer>
+
+<script>
+const colors = [
+  "#f58ab8",
+  "#8dd6ef",
+  "#ffda73",
+  "#c9b4f4",
+  "#a9dfc6"
+];
+
+let index = 0;
+
+function changeColor() {
+  index = (index + 1) % colors.length;
+  document.getElementById("heart").style.color =
+    colors[index];
+}
+</script>
+</body>
+</html>
