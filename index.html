@@ -265,12 +265,150 @@
     .request p { max-width: 650px; font-weight: 700; }
     .request .button { margin-top: 8px; }
 
+    .request-form {
+      margin-top: 34px;
+      padding: clamp(22px, 4vw, 36px);
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .request-form h3 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      line-height: 1.5;
+    }
+
+    .request-form .form-note {
+      margin: 0 0 24px;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field { display: grid; gap: 7px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label, .field legend {
+      font-size: .92rem;
+      font-weight: 900;
+    }
+
+    .required {
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--pink);
+      color: var(--white);
+      font-size: .72rem;
+      vertical-align: 2px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      line-height: 1.5;
+      padding: 12px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: #fffafd;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .field textarea { min-height: 112px; resize: vertical; }
+    .field input:not([type="radio"]):not([type="checkbox"]) { min-height: 54px; }
+    .choice input[type="radio"] { width: 18px; height: 18px; min-height: 0; flex: 0 0 auto; }
+    .field input[type="date"] { min-width: 0; height: 54px; -webkit-appearance: none; appearance: none; }
+
+    .field input:focus, .field textarea:focus {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    fieldset.field {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--pale-pink);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .choice input { width: auto; margin: 0; accent-color: var(--pink-dark); }
+
+    .agreement {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 16px;
+      border: 2px dashed var(--pink-dark);
+      border-radius: 16px;
+      background: #fff9dc;
+      font-weight: 800;
+    }
+
+    .agreement input {
+      width: 20px;
+      height: 20px;
+      margin-top: 5px;
+      accent-color: var(--pink-dark);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .form-result {
+      margin-top: 24px;
+      padding: 18px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background: #effbfe;
+    }
+
+    .form-result[hidden] { display: none; }
+    .form-result h4 { margin: 0 0 10px; }
+    .form-result pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: inherit;
+      font-size: .92rem;
+    }
+
     .board-grid, .member-grid {
       display: grid;
       gap: 20px;
     }
 
-    .board-grid { grid-template-columns: repeat(2, 1fr); }
+    .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .card {
       padding: 27px;
@@ -379,7 +517,7 @@
     .card.quote { grid-column:1 / -1; background:#fff9dc; }
     .sparkle { left: 12%; }
       section { margin-top: 75px; }
-      .board-grid, .member-grid { grid-template-columns: 1fr; }
+      .board-grid, .member-grid, .form-grid { grid-template-columns: 1fr; }
       .support { align-items: stretch; flex-direction: column; }
       .sponsors { flex-basis: auto; }
       footer { margin-top: 75px; }
@@ -437,7 +575,7 @@
           </div>
           <div class="price"><small>税込</small> <strong>3,000円</strong></div>
           <p>バナーも小さなウェブページも<br>おひとつ 3,000円。<br>1案・修正なしのおまかせデザインです。<br>AIが案を出して、人間が整えます。</p>
-          <button class="button" type="button" disabled>依頼フォーム準備中</button>
+          <a class="button" href="request.html">依頼フォームへ進む</a>
         </div>
       </div>
     </section>
@@ -510,6 +648,7 @@
       document.documentElement.style.setProperty("--accent", colors[colorIndex]);
       document.getElementById("heart-shape").setAttribute("fill", colors[colorIndex]);
     });
+
   </script>
 </body>
 </html>
