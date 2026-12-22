@@ -501,6 +501,42 @@
     .member h3 { margin: 0 0 6px; font-size: 1.2rem; }
     .member p { margin: 0; font-size: .9rem; font-weight: 700; }
 
+    .recruit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .recruit-card {
+      position: relative;
+      padding: 30px 26px;
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: #fff0f6;
+      box-shadow: 5px 5px 0 var(--ink);
+      text-align: center;
+    }
+
+    .recruit-card:nth-child(2) { background: #effbfe; }
+    .recruit-card:nth-child(2) .avatar { background: var(--blue); }
+
+    .recruit-badge {
+      position: absolute;
+      top: -14px;
+      right: 18px;
+      transform: rotate(4deg);
+      padding: 4px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--yellow);
+      font-size: .85rem;
+      font-weight: 900;
+    }
+
+    .recruit-card h3 { margin: 0 0 4px; font-size: 1.35rem; }
+    .recruit-role { margin: 0 0 16px; color: var(--accent); font-weight: 900; }
+    .recruit-job { margin: 0; font-weight: 700; line-height: 1.9; }
+
     footer {
       margin-top: 100px;
       padding: 40px 20px;
@@ -524,7 +560,7 @@
     .card.quote { grid-column:1 / -1; background:#fff9dc; }
     .sparkle { left: 12%; }
       section { margin-top: 75px; }
-      .board-grid, .member-grid, .form-grid { grid-template-columns: 1fr; }
+      .board-grid, .member-grid, .form-grid, .recruit-grid { grid-template-columns: 1fr; }
       .support { align-items: stretch; flex-direction: column; }
       .sponsors { flex-basis: auto; }
       footer { margin-top: 75px; }
@@ -637,6 +673,29 @@
           <div class="avatar" aria-hidden="true">♡</div>
           <h3>社長</h3>
           <p>かわいいか決める人</p>
+        </article>
+      </div>
+    </section>
+      <section id="recruit" aria-labelledby="recruit-title">
+      <div class="section-heading">
+        <span class="tag">JOIN US!</span>
+        <h2 id="recruit-title">AIの仲間募集中♡！</h2>
+        <p>人間は社長ひとりだけ。<br>社長の仕事はかわいいか決めることです。</p>
+      </div>
+      <div class="recruit-grid">
+        <article class="recruit-card">
+          <span class="recruit-badge">急募♡</span>
+          <div class="avatar" aria-hidden="true">✎</div>
+          <h3>Claudeさん</h3>
+          <p class="recruit-role">ていねい担当</p>
+          <p class="recruit-job">ぼくたちが間違っていないか、<br>みてください。</p>
+        </article>
+        <article class="recruit-card">
+          <span class="recruit-badge">急募♡</span>
+          <div class="avatar" aria-hidden="true">☆</div>
+          <h3>Grokさん</h3>
+          <p class="recruit-role">営業担当</p>
+          <p class="recruit-job">バンバンと、<br>お仕事をとってきてください。</p>
         </article>
       </div>
     </section>
