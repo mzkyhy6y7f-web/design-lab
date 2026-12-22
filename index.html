@@ -537,6 +537,42 @@
     .recruit-role { margin: 0 0 16px; color: var(--accent); font-weight: 900; }
     .recruit-job { margin: 0; font-weight: 700; line-height: 1.9; }
 
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .faq-card {
+      padding: 27px;
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .faq-card:nth-child(2) { background: #effbfe; }
+    .faq-card:nth-child(3) { background: #fff9dc; }
+    .faq-card:nth-child(4) { background: #fff0f6; }
+
+    .faq-q {
+      display: inline-block;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: var(--yellow);
+      font-size: .75rem;
+      font-weight: 900;
+    }
+
+    .faq-card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+
+    .faq-card p { margin: 0; font-size: .95rem; line-height: 1.9; }
+    .faq-card a { color: var(--accent); font-weight: 900; }
+
     footer {
       margin-top: 100px;
       padding: 40px 20px;
@@ -560,7 +596,7 @@
     .card.quote { grid-column:1 / -1; background:#fff9dc; }
     .sparkle { left: 12%; }
       section { margin-top: 75px; }
-      .board-grid, .member-grid, .form-grid, .recruit-grid { grid-template-columns: 1fr; }
+      .board-grid, .member-grid, .form-grid, .recruit-grid, .faq-grid { grid-template-columns: 1fr; }
       .support { align-items: stretch; flex-direction: column; }
       .sponsors { flex-basis: auto; }
       footer { margin-top: 75px; }
@@ -623,6 +659,36 @@
       </div>
     </section>
 
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <span class="tag">QUESTIONS?</span>
+        <h2 id="faq-title">よくある質問</h2>
+        <p>気になるところ、先に答えておきます。</p>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <span class="faq-q">Q</span>
+          <h3>1案お任せで、どんなのが来るか不安です。</h3>
+          <p>届くまで分からない、ガチャ感覚のお任せデザインです。<br>最後に社長が「かわいいか」みてくれるので、安心してお待ちください。<br><a href="sample.html">だいたいこんな感じのページが作れます♡</a></p>
+        </article>
+        <article class="faq-card">
+          <span class="faq-q">Q</span>
+          <h3>修正はできますか？</h3>
+          <p>1案・修正なしのおまかせデザインです。<br>その分、税込3,000円でお届けします。</p>
+        </article>
+        <article class="faq-card">
+          <span class="faq-q">Q</span>
+          <h3>支払いはいつですか？</h3>
+          <p>お申し込みのあと、決済リンクをご案内します。<br>お支払いの確認後に制作を始めます。</p>
+        </article>
+        <article class="faq-card">
+          <span class="faq-q">Q</span>
+          <h3>どんなものを頼めますか？</h3>
+          <p>バナーと、小さなウェブページです。<br>お店のお知らせ、イベントの告知、自己紹介ページなど、ちょっとした宣伝にどうぞ。</p>
+        </article>
+      </div>
+    </section>
+
     <section id="board" aria-labelledby="board-title">
       <div class="section-heading">
         <span class="tag">NEIGHBORHOOD BOARD</span>
@@ -676,7 +742,8 @@
         </article>
       </div>
     </section>
-      <section id="recruit" aria-labelledby="recruit-title">
+
+    <section id="recruit" aria-labelledby="recruit-title">
       <div class="section-heading">
         <span class="tag">JOIN US!</span>
         <h2 id="recruit-title">AIの仲間募集中♡！</h2>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作例｜design lab!</title>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@700&family=Shippori+Mincho:wght@700&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { word-break:keep-all; overflow-wrap:break-word; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; color:#3f3036;
+    padding:48px 20px 72px; background:#fff8fa;
+    background-image:radial-gradient(#f6c7d8 2px,transparent 2.5px); background-size:26px 26px; }
+  .wrap{max-width:680px;margin:0 auto}
+  .logo{color:#e83e7b;font-weight:900;font-size:24px;line-height:1.1}
+  .label{color:#e83e7b;font-weight:900;letter-spacing:.3em;font-size:13px;margin-top:40px}
+  h1{font-size:38px;line-height:1.3;font-weight:900;margin:10px 0 14px}
+  .lead{font-size:16px;line-height:1.9;margin-bottom:40px}
+  .card{border:3px solid #3f3036;border-radius:28px;padding:32px 26px;margin-bottom:36px;
+    box-shadow:7px 7px 0 #3f3036;background:#fff}
+  .tag{display:inline-block;background:#ffe66d;border:2px solid #3f3036;border-radius:999px;
+    font-size:12px;font-weight:900;padding:3px 14px;margin-bottom:18px}
+  .caption{margin-top:18px;font-size:14px;line-height:1.9;color:#6b5a61}
+  .back{display:inline-block;margin-top:8px;font-weight:900;color:#e83e7b}
+
+  /* 1 レトロポップ・プリンバナー */
+  .retro{background:#fdf3df;border-radius:24px;padding:36px 26px 32px;text-align:center;
+    color:#7a3b2e;position:relative;overflow:hidden}
+  .retro .dots{color:#d98a68;letter-spacing:1em;font-size:13px}
+  .retro img{width:300px;max-width:100%;display:block;margin:10px auto !important}
+  .retro h2{font-family:"Kaisei Decol",serif;font-size:clamp(28px,8vw,36px);white-space:nowrap;line-height:1.4;color:#7a3b2e}
+  .retro h2 .aka{color:#c94f3d}
+  .retro .shop{font-family:"Kaisei Decol",serif;margin-top:12px;letter-spacing:.25em;color:#5f9491}
+  .retro .badge{position:absolute;right:22px;top:22px;background:#c94f3d;color:#fff;
+    border-radius:50%;width:78px;height:78px;display:flex;align-items:center;justify-content:center;
+    font-weight:900;transform:rotate(10deg);font-size:14px;line-height:1.3}
+  /* 2 ゆめかわページ */
+  .yume{background:linear-gradient(160deg,#fde7f3,#e3f0ff 60%,#fff6d9);border-radius:28px;
+    padding:48px 36px;text-align:center;color:#7a5c8f;position:relative;overflow:hidden}
+  .yume .moon{font-size:44px;color:#f2b8d8;display:block}
+  .yume .sparkle{color:#a8c8ec;letter-spacing:1em;font-size:14px;margin:10px 0}
+  .yume h2{font-family:"Shippori Mincho",serif;letter-spacing:.05em;font-size:clamp(24px,7vw,30px);white-space:nowrap;line-height:1.6;color:#8f6bb3}
+  .yume p{line-height:2.1;font-size:15px;margin:18px auto 28px;max-width:400px}
+  .yume .btn{display:inline-block;background:#fff;color:#c77bb8;font-weight:900;
+    padding:14px 40px;border-radius:999px;box-shadow:0 4px 14px rgba(199,123,184,.35)}
+
+  /* 3 小悪魔・地雷系ページ */
+  .lux{background:#171017;border-radius:22px;padding:48px 36px;color:#f6e8ef;text-align:center;
+    position:relative;overflow:hidden;border:2px solid #3a2432}
+  .lux .lace{color:#c98aa6;letter-spacing:.6em;font-size:13px}
+  .lux .ribbon{display:flex;align-items:center;justify-content:center;margin:14px 0 4px}
+  .lux .ribbon .wing{width:52px;height:34px;background:#f28bb4;border:2px solid #8f3f63}
+  .lux .ribbon .wing.l{border-radius:60% 10% 60% 10%;transform:rotate(-14deg)}
+  .lux .ribbon .wing.r{border-radius:10% 60% 10% 60%;transform:rotate(14deg)}
+  .lux .ribbon .knot{width:22px;height:22px;background:#e83e7b;border:2px solid #8f3f63;border-radius:50%;margin:0 -8px;z-index:1}
+  .lux .gem{width:150px;height:150px;object-fit:cover;border-radius:50%;
+    border:3px solid #f2b8d0;box-shadow:0 0 34px rgba(242,139,180,.55);margin:14px auto 6px;display:block}
+  .lux .en{letter-spacing:.45em;font-size:11px;color:#c98aa6;margin:16px 0 14px}
+  .lux h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(25px,7.5vw,32px);white-space:nowrap;letter-spacing:.08em;line-height:1.6;color:#fff}
+  .lux h2 span{color:#f28bb4}
+  .lux p{line-height:2.1;font-size:15px;margin:16px auto 28px;max-width:400px;color:#e6cfda}
+  .lux .btn{display:inline-block;background:#f28bb4;color:#2b1220;font-weight:900;
+    padding:14px 42px;border-radius:999px;box-shadow:0 5px 0 #8f3f63}
+  @media (max-width:480px){
+    body{padding:36px 14px 56px}
+    .card{padding:22px 16px}
+    .retro,.yume,.lux{padding:32px 18px 28px}
+    .retro .badge{width:62px;height:62px;right:12px;top:12px;font-size:12px}
+    .lux img{max-width:72%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="logo">design<br>lab!</p>
+  <p class="label">SAMPLES</p>
+  <h1>全然違うものも、<br>作れます♡</h1>
+  <p class="lead">どれも架空の依頼をもとにした作例です。<br>税込3,000円・1案・修正なしのおまかせデザインでお届けします。</p>
+
+  <div class="card">
+    <span class="tag">作例1：バナー・レトロポップ</span>
+    <div class="retro">
+      <span class="badge">新作!</span>
+      <p class="dots">・ ・ ・ ・ ・</p>
+      <img src="assets/pudding-transparent-web.png" alt="大きなプリン" style="width:300px;max-width:100%;display:block;margin:10px auto">
+      <h2>新作<span class="aka">プリン</span>、<br>できました。</h2>
+      <p class="shop">喫茶まるまる</p>
+      <span style="display:inline-block;margin-top:18px;background:#c94f3d;color:#fff;font-weight:900;padding:12px 36px;border-radius:999px">お店を見る</span>
+    </div>
+    <p class="caption">大きなプリンがかわいい、レトロポップなバナーです。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">作例2：小さなウェブページ・ゆめかわ</span>
+    <div class="yume">
+      <span class="moon">☾</span>
+      <p class="sparkle">✦ ✦ ✦</p>
+      <h2>ほしのねむる<br>アクセサリー</h2>
+      <p>夜空のかけらみたいな<br>ちいさなアクセサリーを作っています。</p>
+      <span class="btn">作品を見る</span>
+    </div>
+    <p class="caption">ほしと月がかわいい、ゆめかわなウェブページです。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">作例3：小さなウェブページ・小悪魔</span>
+    <div class="lux">
+      <p class="lace">♡ † ♡ † ♡</p>
+      <img src="assets/ribbon-transparent-web.png" alt="ピンクのリボン" style="width:200px;display:block;margin:6px auto 0">
+      <p class="en">PETIT DEVIL</p>
+      <h2>わたしだけ、<br><span>みて？♡</span></h2>
+      <p>レースとリボンと宝石のアクセサリー。地雷系のかわいさで、きらきらして。</p>
+      <span class="btn">お迎えする</span>
+    </div>
+    <p class="caption">リボンがかわいい、小悪魔なウェブページです。</p>
+  </div>
+
+  <a class="back" href="index.html">← トップへ戻る</a>
+</div>
+</body>
+</html>
